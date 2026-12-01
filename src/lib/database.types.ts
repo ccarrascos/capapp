@@ -834,6 +834,24 @@ export type Database = {
         }
         Relationships: []
       }
+      latidos: {
+        Row: {
+          origen: string
+          total: number
+          ultimo: string
+        }
+        Insert: {
+          origen: string
+          total?: number
+          ultimo?: string
+        }
+        Update: {
+          origen?: string
+          total?: number
+          ultimo?: string
+        }
+        Relationships: []
+      }
       modulos: {
         Row: {
           created_at: string

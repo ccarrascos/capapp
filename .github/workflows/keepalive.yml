@@ -1,0 +1,32 @@
+# Latido cada 6 horas para que Supabase (plan gratuito) no pause el proyecto.
+# Complementa el cron diario de Vercel, que en el plan Hobby no puede correr
+# más de una vez al día. Requiere el secreto CRON_SECRET en el repositorio
+# (mismo valor que en Vercel).
+#
+# Ojo: GitHub desactiva los workflows programados de un repositorio sin
+# commits durante 60 días; si eso pasa, reactivarlo en la pestaña Actions.
+name: keepalive
+
+on:
+  schedule:
+    - cron: "17 */6 * * *"
+  workflow_dispatch:
+
+permissions: {}
+
+jobs:
+  latido:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Llamar /api/keepalive
+        env:
+          CRON_SECRET: ${{ secrets.CRON_SECRET }}
+        run: |
+          if [ -z "$CRON_SECRET" ]; then
+            echo "Falta el secreto CRON_SECRET en el repositorio." >&2
+            exit 1
+          fi
+          curl --fail-with-body -sS --retry 3 --retry-delay 20 --max-time 60 \
+            -H "Authorization: Bearer $CRON_SECRET" \
+            "https://capapp-gamma.vercel.app/api/keepalive?origen=github-actions"
