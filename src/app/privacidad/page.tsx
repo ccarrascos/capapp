@@ -72,15 +72,19 @@ export default function PoliticaPrivacidadPage() {
 
         <section className="flex flex-col gap-3">
           <h2 className="font-heading text-lg font-bold uppercase tracking-wide">
-            5. Retiro del consentimiento
+            5. Derecho a retirar el consentimiento
           </h2>
           <p className="text-sm text-muted-foreground leading-relaxed">
-            Los datos de identificación, contacto, laborales y de capacitación son necesarios para cumplir la
-            obligación legal descrita en el punto 4, por lo que su tratamiento no depende de tu consentimiento. La
-            foto de perfil, en cambio, la subes voluntariamente: puedes retirar ese consentimiento en cualquier
-            momento desde <span className="font-medium text-foreground">Mi perfil → Quitar foto</span>. La foto se
-            borra y deja de mostrarse en la plataforma y en tu credencial. El retiro no afecta la licitud del
-            tratamiento realizado antes de ese momento.
+            Cuando un tratamiento se basa en tu consentimiento, tienes derecho a retirar tu consentimiento en
+            cualquier momento. En Capapp, el único dato que se trata
+            con tu consentimiento es la foto de perfil, que subes voluntariamente. Para retirar tu consentimiento,
+            entra a <span className="font-medium text-foreground">Mi perfil → Quitar foto</span>: la foto se borra
+            y deja de mostrarse en la plataforma y en tu credencial.
+          </p>
+          <p className="text-sm text-muted-foreground leading-relaxed">
+            El retiro del consentimiento no afecta la licitud del tratamiento realizado antes de retirarlo. Los
+            datos de identificación, contacto, laborales y de capacitación no dependen de tu consentimiento, porque
+            son necesarios para cumplir la obligación legal descrita en el punto 4.
           </p>
         </section>
 
